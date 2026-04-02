@@ -116,7 +116,8 @@ export function isAnthropicAuthEnabled(): boolean {
     isEnvTruthy(process.env.CLAUDE_CODE_USE_BEDROCK) ||
     isEnvTruthy(process.env.CLAUDE_CODE_USE_VERTEX) ||
     isEnvTruthy(process.env.CLAUDE_CODE_USE_FOUNDRY) ||
-    isEnvTruthy(process.env.CLAUDE_CODE_USE_OPENROUTER)
+    isEnvTruthy(process.env.CLAUDE_CODE_USE_OPENROUTER) ||
+    isEnvTruthy(process.env.CLAUDE_CODE_USE_DEEPSEEK)
 
   // Check if user has configured an external API key source
   // This allows externally-provided API keys to work (without requiring proxy configuration)
@@ -209,6 +210,7 @@ export function getAuthTokenSource() {
 export type ApiKeySource =
   | 'ANTHROPIC_API_KEY'
   | 'OPENROUTER_API_KEY'
+  | 'DEEPSEEK_API_KEY'
   | 'apiKeyHelper'
   | '/login managed key'
   | 'none'
@@ -227,6 +229,23 @@ export function getOpenRouterApiKeyWithSource(): {
   const key = process.env.OPENROUTER_API_KEY
   if (key) {
     return { key, source: 'OPENROUTER_API_KEY' }
+  }
+  return { key: null, source: 'none' }
+}
+
+/**
+ * DeepSeek API key when CLAUDE_CODE_USE_DEEPSEEK is set.
+ */
+export function getDeepSeekApiKeyWithSource(): {
+  key: string | null
+  source: 'DEEPSEEK_API_KEY' | 'none'
+} {
+  if (!isEnvTruthy(process.env.CLAUDE_CODE_USE_DEEPSEEK)) {
+    return { key: null, source: 'none' }
+  }
+  const key = process.env.DEEPSEEK_API_KEY
+  if (key) {
+    return { key, source: 'DEEPSEEK_API_KEY' }
   }
   return { key: null, source: 'none' }
 }

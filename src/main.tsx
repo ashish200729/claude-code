@@ -4183,6 +4183,24 @@ async function run(): Promise<CommanderCommand> {
     } = await import('./cli/handlers/auth.js');
     await authOpenRouterClear();
   });
+  const authDeepseek = auth.command('deepseek').description('Save or clear DeepSeek API key in global config (~/.claude.json env). Defaults later runs to DeepSeek unless you pass --api-provider anthropic.').configureHelp(createSortedHelpConfig());
+  authDeepseek.command('set [key]').description('Store DEEPSEEK_API_KEY and enable DeepSeek (CLAUDE_CODE_USE_DEEPSEEK=1). Use argument, DEEPSEEK_API_KEY env, or --stdin.').option('--stdin', 'Read API key from stdin').action(async (key: string | undefined, opts: {
+    stdin?: boolean;
+  }) => {
+    const {
+      authDeepSeekSet
+    } = await import('./cli/handlers/auth.js');
+    await authDeepSeekSet({
+      key,
+      stdin: opts.stdin
+    });
+  });
+  authDeepseek.command('clear').description('Remove saved DeepSeek key and routing flag from global config').action(async () => {
+    const {
+      authDeepSeekClear
+    } = await import('./cli/handlers/auth.js');
+    await authDeepSeekClear();
+  });
 
   /**
    * Helper function to handle marketplace command errors consistently.

@@ -12,6 +12,25 @@ export const CLAUDE_3_7_SONNET_CONFIG = {
   vertex: 'claude-3-7-sonnet@20250219',
   foundry: 'claude-3-7-sonnet',
   openrouter: 'anthropic/claude-3.7-sonnet',
+  deepseek: null,
+} as const satisfies ModelConfig
+
+export const DEEPSEEK_V3_CONFIG = {
+  firstParty: 'deepseek-chat',
+  bedrock: null,
+  vertex: null,
+  foundry: null,
+  openrouter: 'deepseek/deepseek-chat',
+  deepseek: 'deepseek-chat',
+} as const satisfies ModelConfig
+
+export const DEEPSEEK_R1_CONFIG = {
+  firstParty: 'deepseek-reasoner',
+  bedrock: null,
+  vertex: null,
+  foundry: null,
+  openrouter: 'deepseek/deepseek-reasoner',
+  deepseek: 'deepseek-reasoner',
 } as const satisfies ModelConfig
 
 export const CLAUDE_3_5_V2_SONNET_CONFIG = {
@@ -20,6 +39,7 @@ export const CLAUDE_3_5_V2_SONNET_CONFIG = {
   vertex: 'claude-3-5-sonnet-v2@20241022',
   foundry: 'claude-3-5-sonnet',
   openrouter: 'anthropic/claude-3.5-sonnet',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_3_5_HAIKU_CONFIG = {
@@ -28,6 +48,7 @@ export const CLAUDE_3_5_HAIKU_CONFIG = {
   vertex: 'claude-3-5-haiku@20241022',
   foundry: 'claude-3-5-haiku',
   openrouter: 'anthropic/claude-3.5-haiku',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_HAIKU_4_5_CONFIG = {
@@ -36,6 +57,7 @@ export const CLAUDE_HAIKU_4_5_CONFIG = {
   vertex: 'claude-haiku-4-5@20251001',
   foundry: 'claude-haiku-4-5',
   openrouter: 'anthropic/claude-haiku-4.5',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_SONNET_4_CONFIG = {
@@ -44,6 +66,7 @@ export const CLAUDE_SONNET_4_CONFIG = {
   vertex: 'claude-sonnet-4@20250514',
   foundry: 'claude-sonnet-4',
   openrouter: 'anthropic/claude-sonnet-4',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_SONNET_4_5_CONFIG = {
@@ -52,6 +75,7 @@ export const CLAUDE_SONNET_4_5_CONFIG = {
   vertex: 'claude-sonnet-4-5@20250929',
   foundry: 'claude-sonnet-4-5',
   openrouter: 'anthropic/claude-sonnet-4.5',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_OPUS_4_CONFIG = {
@@ -60,6 +84,7 @@ export const CLAUDE_OPUS_4_CONFIG = {
   vertex: 'claude-opus-4@20250514',
   foundry: 'claude-opus-4',
   openrouter: 'anthropic/claude-opus-4',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_OPUS_4_1_CONFIG = {
@@ -68,6 +93,7 @@ export const CLAUDE_OPUS_4_1_CONFIG = {
   vertex: 'claude-opus-4-1@20250805',
   foundry: 'claude-opus-4-1',
   openrouter: 'anthropic/claude-opus-4.1',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_OPUS_4_5_CONFIG = {
@@ -76,6 +102,7 @@ export const CLAUDE_OPUS_4_5_CONFIG = {
   vertex: 'claude-opus-4-5@20251101',
   foundry: 'claude-opus-4-5',
   openrouter: 'anthropic/claude-opus-4.5',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_OPUS_4_6_CONFIG = {
@@ -84,6 +111,7 @@ export const CLAUDE_OPUS_4_6_CONFIG = {
   vertex: 'claude-opus-4-6',
   foundry: 'claude-opus-4-6',
   openrouter: 'anthropic/claude-opus-4.6',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 export const CLAUDE_SONNET_4_6_CONFIG = {
@@ -92,6 +120,7 @@ export const CLAUDE_SONNET_4_6_CONFIG = {
   vertex: 'claude-sonnet-4-6',
   foundry: 'claude-sonnet-4-6',
   openrouter: 'anthropic/claude-sonnet-4.6',
+  deepseek: null,
 } as const satisfies ModelConfig
 
 // @[MODEL LAUNCH]: Register the new config here.
@@ -107,6 +136,8 @@ export const ALL_MODEL_CONFIGS = {
   opus41: CLAUDE_OPUS_4_1_CONFIG,
   opus45: CLAUDE_OPUS_4_5_CONFIG,
   opus46: CLAUDE_OPUS_4_6_CONFIG,
+  deepseekV3: DEEPSEEK_V3_CONFIG,
+  deepseekR1: DEEPSEEK_R1_CONFIG,
 } as const satisfies Record<string, ModelConfig>
 
 export type ModelKey = keyof typeof ALL_MODEL_CONFIGS

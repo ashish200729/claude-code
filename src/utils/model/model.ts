@@ -390,6 +390,10 @@ export function getPublicModelDisplayName(model: ModelName): string | null {
       return 'Haiku 4.5'
     case getModelStrings().haiku35:
       return 'Haiku 3.5'
+    case 'deepseek-chat':
+      return 'DeepSeek V3'
+    case 'deepseek-reasoner':
+      return 'DeepSeek R1'
     default:
       return null
   }
@@ -620,6 +624,12 @@ export function getMarketingNameForModel(modelId: string): string | undefined {
   }
   if (canonical.includes('claude-3-5-haiku')) {
     return 'Claude 3.5 Haiku'
+  }
+  if (canonical.includes('deepseek-chat')) {
+    return 'DeepSeek V3'
+  }
+  if (canonical.includes('deepseek-reasoner')) {
+    return 'DeepSeek R1'
   }
 
   return undefined

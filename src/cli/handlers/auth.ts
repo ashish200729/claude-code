@@ -401,3 +401,58 @@ export async function authOpenRouterClear(): Promise<void> {
   )
   process.exit(0)
 }
+
+/**
+ * Persist DeepSeek API key in ~/.claude.json `env`.
+ */
+export async function authDeepSeekSet(opts: {
+  key?: string
+  stdin?: boolean
+}): Promise<void> {
+  let key = opts.key?.trim() ?? ''
+  if (opts.stdin) {
+    try {
+      const fromIn = readFileSync(0, 'utf8').trim()
+      if (fromIn.length > 0) {
+        key = fromIn
+      }
+    } catch {
+      /* empty stdin */
+    }
+  }
+  if (!key && process.env.DEEPSEEK_API_KEY) {
+    key = process.env.DEEPSEEK_API_KEY.trim()
+  }
+  if (!key) {
+    process.stderr.write(
+      'Error: No API key. Pass it as an argument, set DEEPSEEK_API_KEY in the environment, or pipe the key with --stdin.\n',
+    )
+    process.exit(1)
+  }
+
+  saveGlobalConfig(current => ({
+    ...current,
+    env: {
+      ...current.env,
+      DEEPSEEK_API_KEY: key,
+      CLAUDE_CODE_USE_DEEPSEEK: '1',
+    },
+  }))
+
+  process.stdout.write(
+    'DeepSeek API key saved in global config (~/.claude.json → env). DeepSeek is enabled for new runs; use --api-provider anthropic to force direct Anthropic for one session.\n',
+  )
+  process.exit(0)
+}
+
+/** Remove DeepSeek entries from global config env. */
+export async function authDeepSeekClear(): Promise<void> {
+  saveGlobalConfig(current => {
+    const nextEnv = { ...current.env }
+    delete nextEnv.DEEPSEEK_API_KEY
+    delete nextEnv.CLAUDE_CODE_USE_DEEPSEEK
+    return { ...current, env: nextEnv }
+  })
+  process.stdout.write('Removed DeepSeek credentials from global config env.\n')
+  process.exit(0)
+}

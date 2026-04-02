@@ -7,6 +7,7 @@ import {
   getApiKeyFromApiKeyHelper,
   getClaudeAIOAuthTokens,
   getOpenRouterApiKeyWithSource,
+  getDeepSeekApiKeyWithSource,
   isClaudeAISubscriber,
   refreshAndGetAwsCredentials,
   refreshGcpCredentialsIfNeeded,
@@ -30,7 +31,8 @@ import {
   isEnvTruthy,
 } from '../../utils/envUtils.js'
 
-const DEFAULT_OPENROUTER_BASE_URL = 'https://openrouter.ai/api'
+const DEFAULT_OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1'
+const DEFAULT_DEEPSEEK_BASE_URL = 'https://api.deepseek.com/v1'
 
 /**
  * Environment variables for different client types:
@@ -321,6 +323,30 @@ export async function getAnthropicClient({
       defaultHeaders: openrouterHeaders,
       ...(isDebugToStdErr() && { logger: createStderrLogger() }),
     }
+    return new Anthropic(clientConfig)
+  }
+
+  if (isEnvTruthy(process.env.CLAUDE_CODE_USE_DEEPSEEK)) {
+    const { key: deepseekKey } = getDeepSeekApiKeyWithSource()
+    // Reuse referer/title from environment if set, though they are usually for OpenRouter
+    const referer = process.env.DEEPSEEK_HTTP_REFERER || process.env.OPENROUTER_HTTP_REFERER
+    const title = process.env.DEEPSEEK_APP_TITLE || process.env.OPENROUTER_APP_TITLE
+    const deepseekHeaders = {
+      ...defaultHeaders,
+      ...(referer ? { 'HTTP-Referer': referer } : {}),
+      ...(title ? { 'X-Title': title } : {}),
+    }
+
+    const clientConfig: ConstructorParameters<typeof Anthropic>[0] = {
+      apiKey: apiKey || deepseekKey || '',
+      baseURL:
+        process.env.DEEPSEEK_BASE_URL?.replace(/\/$/, '') ||
+        DEFAULT_DEEPSEEK_BASE_URL,
+      ...ARGS,
+      defaultHeaders: deepseekHeaders,
+      ...(isDebugToStdErr() && { logger: createStderrLogger() }),
+    }
+
     return new Anthropic(clientConfig)
   }
 
