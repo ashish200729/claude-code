@@ -4,6 +4,7 @@ This repository is a source checkout of Claude Code that runs directly with [Bun
 
 ## Prerequisites
 
+
 - **[Bun](https://bun.sh)** installed and on your `PATH` (latest stable is recommended).
 - API access: **Anthropic** (`claude login`) or **OpenRouter** (see below).
 
