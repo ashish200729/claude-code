@@ -28,6 +28,7 @@ Key source areas:
 - `src/tools/`: tool implementations and prompts
 - `src/utils/`: shared infrastructure and helpers
 
+
 See `docs/architecture.md` for the source tree map.
 
 ## Install and run
